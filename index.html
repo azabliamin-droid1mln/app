@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siti web in 4 giorni</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2340d9">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="Pagina di presentazione di un servizio che crea e migliora siti web in 4 giorni. Si legge l’offerta e si prepara un’email di richiesta. Stile blu e giallo.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6ff;--fg:#101c4a;--card:#fff;--blu:#2340d9;--su:#fff;--giallo:#ffd23f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1230;--fg:#e9edff;--card:#171f47;--blu:#8fa2ff;--su:#0c1230}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1230;--fg:#e9edff;--card:#171f47;--blu:#8fa2ff;--su:#0c1230}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(3rem,15vw,5.5rem);line-height:.95;margin:1.5rem 0 1rem}
+h2{margin:2.5rem 0 .5rem}
+.finestra{border:3px solid var(--fg);border-radius:14px;background:var(--card);overflow:hidden}
+.barra{border-bottom:3px solid var(--fg);background:var(--giallo);color:#101c4a;padding:.4rem .9rem;font-weight:700}
+.finestra div+div{padding:0 1.1rem 1.25rem}
+a.btn,button{display:inline-block;background:var(--blu);color:var(--su);border:0;border-radius:8px;padding:.8rem 1.2rem;font:700 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+li{margin:.4rem 0}
+label{display:block;margin:.8rem 0;font-weight:700}
+input,select,textarea{display:block;width:100%;margin-top:.3rem;padding:.7rem;font:inherit;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:8px}
+:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+body{padding-bottom:5rem}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:3px solid var(--fg);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;text-align:center;padding:1rem .3rem;color:var(--fg);font-weight:700;text-decoration:none}
+nav a[aria-current]{background:var(--blu);color:var(--su)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+<div class="finestra">
+<div class="barra">il-tuo-prossimo-sito.it</div>
+<div>
+<h1>Il tuo sito in 4 giorni</h1>
+<p>Creo siti web nuovi e miglioro quelli che hai già. Tutto incluso, con prezzi trattabili.</p>
+<a class="btn" href="#richiesta">Richiedi il tuo sito</a>
+</div>
+</div>
+<h2>Cosa posso fare per te</h2>
+<p><strong>Sito nuovo:</strong> parti da zero e lo costruisco per la tua attività.</p>
+<p><strong>Sito da migliorare:</strong> sistemo quello che hai per renderlo più chiaro e piacevole da usare.</p>
+</section>
+<section id="come">
+<h2>Come funziona</h2>
+<ol>
+<li>Mi scrivi via email e mi racconti cosa ti serve.</li>
+<li>Ci accordiamo sul prezzo.</li>
+<li>Realizzo il sito in 4 giorni.</li>
+<li>Il pagamento si gestisce manualmente, direttamente con me.</li>
+</ol>
+</section>
+<section id="richiesta">
+<h2>Scrivimi</h2>
+<form id="f">
+<label>Il tuo nome<input id="n" required></label>
+<label>Cosa ti serve<select id="t"><option>Un sito nuovo</option><option>Migliorare il mio sito</option></select></label>
+<label>Descrivi il progetto<textarea id="d" rows="4" required></textarea></label>
+<button>Prepara l’email</button>
+</form>
+<p id="esito" role="status"></p>
+</section>
+</main>
+<nav><a href="#home">Home</a><a href="#come">Come funziona</a><a href="#richiesta">Richiedi</a></nav>
+<script>
+const EMAIL="azabli.samir011@gmail.com";
+const $=id=>document.getElementById(id);
+$("f").addEventListener("submit",e=>{
+e.preventDefault();
+const testo=`Ciao, sono ${$("n").value}.\nMi serve: ${$("t").value}.\n\n${$("d").value}`;
+const url=`mailto:${EMAIL}?subject=${encodeURIComponent("Richiesta sito web")}&body=${encodeURIComponent(testo)}`;
+$("esito").innerHTML="";
+const a=document.createElement("a");
+a.href=url;a.target="_blank";a.className="btn";a.textContent="Apri l’email";
+$("esito").append(a,document.createElement("br"),"Oppure scrivi a "+EMAIL);
+});
+function mostra(){
+const v=["come","richiesta"].includes(location.hash.slice(1))?location.hash.slice(1):"home";
+document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==v);
+document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+scrollTo(0,0)}
+addEventListener("hashchange",mostra);mostra();
+["n","t","d"].forEach(k=>{try{const s=localStorage.getItem(k);if(s)$(k).value=s}catch(e){}
+$(k).addEventListener("input",()=>{try{localStorage.setItem(k,$(k).value)}catch(e){}})});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
